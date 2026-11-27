@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pre-inscripción · ICP Tungurahua (demo)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#d32f2f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body data-page="inscripcion">
+
+  <div class="demo-strip">Demo de propuesta hecha por <b>Astrobrand</b> · no es el sitio oficial</div>
+
+  <header class="ins-top">
+    <div class="ins-top-in">
+      <a href="../index.html" aria-label="ICP Tungurahua, inicio"><img src="../img/logo-icp.png" alt="Instituto de Capacitación Profesional Tungurahua"></a>
+      <a class="link-back" href="../index.html"><span class="ic" data-i="arrow-left"></span>Volver a la web</a>
+    </div>
+  </header>
+
+  <main class="ins-wrap">
+    <section class="ins-hero">
+      <span class="eyebrow">Matrículas abiertas · Ambato</span>
+      <h1>Pre-inscríbete en <span>3 pasos</span></h1>
+      <p>Elige tu carrera y horario, déjanos tus datos y te confirmamos el cupo por WhatsApp.</p>
+      <div class="promo">
+        <span class="ic" data-i="sparkles"></span>
+        <div><b>Primera pensión gratis</b> al pagar tu matrícula<small>Promoción de ejemplo para la demo</small></div>
+      </div>
+    </section>
+
+    <ol class="stepper" id="stepper">
+      <li data-s="1" class="is-active"><b>Paso 1</b>Carrera</li>
+      <li data-s="2"><b>Paso 2</b>Tus datos</li>
+      <li data-s="3"><b>Paso 3</b>Confirmar</li>
+    </ol>
+
+    <form class="card ins-card" id="insForm" novalidate>
+
+      <!-- Paso 1 -->
+      <section class="step is-active" data-step="1">
+        <h2 class="step-title">¿Qué quieres estudiar?</h2>
+        <p class="step-sub">Elige una carrera y el horario que mejor te queda.</p>
+
+        <div class="group-label">Carrera</div>
+        <div class="tiles tiles-carrera" id="careerTiles"></div>
+
+        <div class="group-label">Horario</div>
+        <div class="tiles tiles-horario" id="scheduleTiles"></div>
+
+        <div class="form-alert" id="alert1">Elige una carrera y un horario para continuar.</div>
+        <div class="step-actions">
+          <button type="button" class="btn btn-primary btn-lg" data-next="2">Continuar <span class="ic" data-i="arrow-right"></span></button>
+        </div>
+      </section>
+
+      <!-- Paso 2 -->
+      <section class="step" data-step="2">
+        <h2 class="step-title">Tus datos</h2>
+        <p class="step-sub">Los usamos solo para tu matrícula y para escribirte por WhatsApp.</p>
+
+        <div class="field" data-f="nombres">
+          <label for="fNombres">Nombres y apellidos</label>
+          <div class="input-wrap"><span class="ic" data-i="user"></span><input class="input" id="fNombres" name="nombres" autocomplete="name" placeholder="Ej. Ana Lucía Pérez Villacís"></div>
+          <div class="field-err">Escribe tu nombre completo.</div>
+        </div>
+        <div class="field" data-f="cedula">
+          <label for="fCedula">Cédula</label>
+          <div class="input-wrap"><span class="ic" data-i="id-card"></span><input class="input" id="fCedula" name="cedula" inputmode="numeric" maxlength="10" placeholder="10 dígitos"></div>
+          <div class="field-err">La cédula debe tener 10 dígitos.</div>
+        </div>
+        <div class="field" data-f="celular">
+          <label for="fCelular">Celular (WhatsApp)</label>
+          <div class="input-wrap"><span class="ic" data-i="phone"></span><input class="input" id="fCelular" name="celular" inputmode="tel" maxlength="10" autocomplete="tel" placeholder="09 1234 5678"></div>
+          <div class="field-err">Escribe un celular de 10 dígitos que empiece con 09.</div>
+        </div>
+        <div class="field" data-f="correo">
+          <label for="fCorreo">Correo <small>(opcional)</small></label>
+          <div class="input-wrap"><span class="ic" data-i="mail"></span><input class="input" id="fCorreo" name="correo" type="email" autocomplete="email" placeholder="tucorreo@gmail.com"></div>
+          <div class="field-err">Revisa el formato del correo.</div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-ghost btn-lg" data-prev="1" aria-label="Volver al paso 1"><span class="ic" data-i="arrow-left"></span></button>
+          <button type="button" class="btn btn-primary btn-lg" data-next="3">Revisar y confirmar <span class="ic" data-i="arrow-right"></span></button>
+        </div>
+      </section>
+
+      <!-- Paso 3 -->
+      <section class="step" data-step="3">
+        <h2 class="step-title">Revisa tu pre-inscripción</h2>
+        <p class="step-sub">Si todo está bien, confirma y te llegará tu número de pre-inscripción.</p>
+
+        <div class="summary" id="summary"></div>
+
+        <div class="money" id="money"></div>
+        <span class="ref-tag"><span class="ic" data-i="info"></span>Valores referenciales de demo</span>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-ghost btn-lg" data-prev="2" aria-label="Volver al paso 2"><span class="ic" data-i="arrow-left"></span></button>
+          <button type="submit" class="btn btn-primary btn-lg"><span class="ic" data-i="check"></span>Confirmar pre-inscripción</button>
+        </div>
+      </section>
+
+      <!-- Éxito -->
+      <section class="step" data-step="ok">
+        <div class="success">
+          <div class="success-mark"><span class="ic" data-i="circle-check"></span></div>
+          <h2 id="okTitle">¡Listo!</h2>
+          <p id="okText">Recibimos tu pre-inscripción.</p>
+          <div class="code-box">
+            <small>Tu número de pre-inscripción</small>
+            <strong id="okCode">PRE-0000</strong>
+          </div>
+
+          <ol class="next-steps">
+            <li><b>Paga tu matrícula</b>En secretaría o por depósito / transferencia. Los datos de la cuenta te llegan por WhatsApp.</li>
+            <li><b>Envíanos el comprobante</b>Con el botón verde, ya con tus datos escritos.</li>
+            <li><b>Te confirmamos tu cupo</b>Secretaría valida el pago y te da la bienvenida.</li>
+          </ol>
+
+          <div class="success-actions">
+            <a class="btn btn-wa btn-lg" id="waSend" href="#" target="_blank" rel="noopener"><img class="ic ic-wa" src="icons/whatsapp.svg" alt="">Enviar comprobante por WhatsApp</a>
+            <label class="btn btn-ghost btn-lg" for="fFoto"><span class="ic" data-i="upload"></span>Subir foto del depósito</label>
+            <input type="file" id="fFoto" accept="image/*" class="sr-only">
+          </div>
+          <div class="upload-preview" id="uploadPreview">
+            <img id="uploadImg" alt="Vista previa del depósito">
+            <p><b>Foto cargada</b><span id="uploadName">deposito.jpg</span><br><span class="muted">En la demo solo se muestra aquí; no se envía a ningún lado.</span></p>
+          </div>
+
+          <div class="success-links">
+            <button type="button" id="again">Hacer otra pre-inscripción</button>
+            <a href="panel.html">Ver cómo lo recibe el instituto</a>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <footer class="ins-foot">
+      <div><span class="ic" data-i="map-pin"></span>Calle Guayaquil 05-54 y José María Urbina, Ambato</div>
+      <div><span class="ic" data-i="phone"></span><span>Matrículas por WhatsApp: <a href="https://wa.me/593984843727" target="_blank" rel="noopener">098 484 3727</a></span></div>
+      <p class="credit">Demo de propuesta para ICP Tungurahua, hecha por Astrobrand. Los valores y la promoción son de ejemplo.</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="ic" data-i="circle-check"></span><span id="toastText"></span></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

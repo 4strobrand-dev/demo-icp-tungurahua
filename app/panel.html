@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de matrículas y pensiones · ICP Tungurahua (demo)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body data-page="panel" class="panel-body">
+
+  <div class="demo-strip">Panel de demostración · <b>datos ficticios</b> · propuesta hecha por Astrobrand</div>
+
+  <div class="shell">
+    <aside class="side">
+      <div class="side-logo"><img src="../img/logo-icp.png" alt="ICP Tungurahua"></div>
+      <div>
+        <div class="side-label">Secretaría</div>
+        <nav class="nav">
+          <a href="#resumen" class="is-active"><span class="ic" data-i="layout-dashboard"></span>Resumen</a>
+          <a href="#pre"><span class="ic" data-i="user-plus"></span>Pre-inscripciones <span class="count" id="navPre">0</span></a>
+          <a href="#estudiantes"><span class="ic" data-i="users"></span>Estudiantes</a>
+          <a href="inscripcion.html"><span class="ic" data-i="list"></span>Formulario público</a>
+        </nav>
+      </div>
+      <div class="side-foot"><b>ICP Tungurahua</b><br>Calle Guayaquil 05-54 y José María Urbina, Ambato</div>
+    </aside>
+
+    <main class="main" id="resumen">
+      <div class="topbar">
+        <div>
+          <h1>Matrículas y pensiones</h1>
+          <p id="today">Resumen del mes</p>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-ghost btn-sm" href="inscripcion.html"><span class="ic" data-i="user-plus"></span>Nueva pre-inscripción</a>
+          <a class="btn btn-dark btn-sm" href="../index.html"><span class="ic" data-i="arrow-left"></span>Volver a la web</a>
+        </div>
+      </div>
+
+      <div class="demo-banner">
+        <span class="ic" data-i="info"></span>
+        <span><b>Panel de demostración · datos ficticios.</b> Los nombres, cifras y valores son de ejemplo. Los cambios se guardan solo en este navegador.</span>
+        <button type="button" id="resetDemo"><span class="ic" data-i="refresh-cw"></span>Restablecer demo</button>
+      </div>
+
+      <section class="kpis" id="kpis"></section>
+
+      <div class="grid-2">
+        <section class="card box" id="pre">
+          <div class="box-head">
+            <div>
+              <h2><span class="ic" data-i="user-plus"></span>Pre-inscripciones nuevas <span class="pill" id="preCount">0</span></h2>
+              <p>Llegan del formulario web. Confirma cuando pague la matrícula.</p>
+            </div>
+          </div>
+          <div class="pre-list" id="preList"></div>
+        </section>
+
+        <section class="card box">
+          <div class="box-head">
+            <div>
+              <h2><span class="ic" data-i="trending-up"></span>Inscripciones por carrera</h2>
+              <p>Estudiantes activos y pre-inscritos de este ciclo.</p>
+            </div>
+          </div>
+          <div class="bars" id="bars"></div>
+          <div class="legend"><span><i></i>Matriculados</span><span><i class="new"></i>Pre-inscritos</span></div>
+        </section>
+      </div>
+
+      <section class="card table-box" id="estudiantes">
+        <div class="table-tools">
+          <h2><span class="ic" data-i="users"></span>Estudiantes y pensiones</h2>
+          <label class="search"><span class="ic" data-i="search"></span><span class="sr-only">Buscar</span><input type="search" id="q" placeholder="Nombre o cédula"></label>
+          <select class="select" id="fCareer" aria-label="Filtrar por carrera"><option value="">Todas las carreras</option></select>
+          <div class="chips" id="fState" role="group" aria-label="Filtrar por estado">
+            <button type="button" class="chip is-on" data-v="">Todos</button>
+            <button type="button" class="chip" data-v="aldia">Al día</button>
+            <button type="button" class="chip" data-v="pendiente">Pendiente</button>
+            <button type="button" class="chip" data-v="atrasado">Atrasado</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Estudiante</th>
+                <th>Carrera · horario</th>
+                <th>Pensión</th>
+                <th>Estado</th>
+                <th>Vence</th>
+                <th style="text-align:right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="table-foot"><span id="rowsInfo"></span><span>Recordatorios por WhatsApp con mensaje listo · cobranza amable</span></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="ic" data-i="circle-check"></span><span id="toastText"></span></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
